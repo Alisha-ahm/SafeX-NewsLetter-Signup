@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SafeX Newsletter Signup Widget featuring real-time client-side validation, instant feedback, and embeddable footer and sidebar modes." />
+  <title>SafeX Newsletter Signup Widget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header / Banner -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">SafeX<span class="highlight">Pulse</span></span>
+        </div>
+        <p class="tagline">Embeddable Newsletter Signup Widget with Real-time Validation</p>
+      </div>
+
+      <!-- View Switcher Controls -->
+      <div class="view-switcher-container">
+        <span class="switcher-label">Embed View Context:</span>
+        <div class="switcher-buttons" role="tablist">
+          <button class="switch-btn active" data-view="standalone" role="tab" aria-selected="true">Standalone / Demo Showcase</button>
+          <button class="switch-btn" data-view="footer" role="tab" aria-selected="false">Footer Placement</button>
+          <button class="switch-btn" data-view="sidebar" role="tab" aria-selected="false">Sidebar Placement</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container showcasing dynamic view modes -->
+    <main id="main-content" class="main-container view-standalone">
+      
+      <!-- Layout Container for Sidebar Mode -->
+      <div class="demo-layout">
+        
+        <!-- Mock Page Main Content (Visible during footer/sidebar modes) -->
+        <article class="mock-article">
+          <span class="badge">FEATURED ARTICLE</span>
+          <h1>Building High-Performance Web Applications in 2026</h1>
+          <p class="article-meta">Published on Aug 14, 2026 • 5 min read • By SafeX Engineering</p>
+          <p>
+            Client-side input validation and micro-interactions elevate web user experience dramatically. 
+            By providing real-time feedback before network transmission, users gain instant clarity and peace of mind.
+          </p>
+          <div class="article-placeholder-block"></div>
+          <p>
+            Below and beside this article, you can test how the SafeX Newsletter Widget embeds gracefully into existing web pages, sidebars, and footer sections.
+          </p>
+        </article>
+
+        <!-- Sidebar Widget Container -->
+        <aside class="sidebar-container" id="sidebar-target">
+          <!-- Widget dynamically rendered / placed here in sidebar mode -->
+        </aside>
+      </div>
+
+      <!-- Standalone / Primary Widget Showcase Area -->
+      <section class="widget-showcase" id="standalone-target">
+        
+        <!-- SafeX Newsletter Widget Component -->
+        <div class="safex-newsletter-card" id="safex-newsletter-widget">
+          <div class="widget-badge">
+            <span class="dot"></span> Stay Updated
+          </div>
+          
+          <div class="widget-header">
+            <h2 class="widget-title">Join the SafeX Tech Digest</h2>
+            <p class="widget-subtitle">Get curated insights, developer updates, and security alerts delivered straight to your inbox.</p>
+          </div>
+
+          <!-- Newsletter Form -->
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            
+            <!-- Name Input (Optional) -->
+            <div class="form-group">
+              <label for="user-name" class="form-label">
+                Full Name <span class="optional-tag">(Optional)</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input 
+                  type="text" 
+                  id="user-name" 
+                  name="name" 
+                  class="form-input" 
+                  placeholder="e.g. Alex Morgan"
+                  autocomplete="name" 
+                />
+              </div>
+              <span class="error-text" id="name-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Email Input (Required) -->
+            <div class="form-group">
+              <label for="user-email" class="form-label">
+                Email Address <span class="required-tag">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon">✉️</span>
+                <input 
+                  type="email" 
+                  id="user-email" 
+                  name="email" 
+                  class="form-input" 
+                  placeholder="alex@example.com"
+                  required
+                  autocomplete="email" 
+                />
+                <span class="validation-status-icon" id="email-status-icon"></span>
+              </div>
+              <span class="error-text" id="email-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Topics / Frequency Preferences -->
+            <div class="form-group preferences-group">
+              <span class="form-label">Interests (Select at least one):</span>
+              <div class="topics-pills">
+                <label class="pill-checkbox">
+                  <input type="checkbox" name="topics" value="security" checked />
+                  <span>🛡️ Security News</span>
+                </label>
+                <label class="pill-checkbox">
+                  <input type="checkbox" name="topics" value="dev" checked />
+                  <span>💻 Dev Updates</span>
+                </label>
+                <label class="pill-checkbox">
+                  <input type="checkbox" name="topics" value="ai" />
+                  <span>🤖 AI Tech</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submit-btn" class="submit-btn">
+              <span class="btn-text">Subscribe Now</span>
+              <span class="btn-spinner" hidden></span>
+              <span class="btn-arrow">→</span>
+            </button>
+
+            <p class="privacy-note">
+              🔒 We respect your privacy. Zero spam. Unsubscribe at any time.
+            </p>
+          </form>
+
+          <!-- Success State View (Hidden by default) -->
+          <div id="success-state" class="success-state" hidden>
+            <div class="success-icon-wrapper">
+              <div class="success-checkmark">✓</div>
+            </div>
+            <h3 class="success-title">You're on the list! 🎉</h3>
+            <p class="success-message">
+              Thank you for subscribing, <strong id="subscribed-name">Friend</strong>! We've sent a confirmation email to <strong id="subscribed-email">your inbox</strong>.
+            </p>
+            <div class="success-actions">
+              <button type="button" id="reset-btn" class="reset-btn">Subscribe Another Email</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Mock Footer Container (Visible during footer placement mode) -->
+      <footer class="mock-page-footer" id="footer-target">
+        <div class="footer-columns">
+          <div class="footer-col brand-col">
+            <div class="logo">⚡ SafeX<span class="highlight">Pulse</span></div>
+            <p>Empowering engineers and teams with safe, reliable web innovations.</p>
+            <p class="copyright">© 2026 SafeX Inc. All rights reserved.</p>
+          </div>
+          <div class="footer-col links-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#about">About SafeX</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#docs">Documentation</a></li>
+              <li><a href="#privacy">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col embed-widget-col" id="footer-widget-slot">
+            <!-- Widget moved here in footer mode -->
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

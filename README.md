@@ -1,10 +1,10 @@
-# ⚡ SafeX Newsletter Signup Widget
+# SafeX Newsletter Signup Widget
 
 A modern, responsive, and embeddable **Newsletter Signup Widget** featuring instant client-side validation, inline error messaging, custom subscription preferences, smooth loading micro-interactions, and a sleek dark glassmorphic design system.
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
 1. **Compact Embeddable Form**:
    - Optional **Name** input with validation hygiene checks.
@@ -12,7 +12,7 @@ A modern, responsive, and embeddable **Newsletter Signup Widget** featuring inst
    - Interactive **Topic Interest Pills** (Security, Dev Updates, AI Tech).
 2. **Real-time Client-side Validation**:
    - Instant inline error messages on `blur` and user `input`.
-   - Visual feedback state icons (`✓` valid, `⚠️` error).
+   - Visual feedback state indicators.
    - Accessibility features (`aria-invalid`, `aria-live` error alerts).
 3. **Mock Async Submit & Success State**:
    - Animated loading spinner during mock API request.
@@ -22,7 +22,7 @@ A modern, responsive, and embeddable **Newsletter Signup Widget** featuring inst
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 NewsLetter/
@@ -34,7 +34,7 @@ NewsLetter/
 
 ---
 
-## 🚀 How to Run Locally
+## How to Run Locally
 
 1. **Clone the Repository**:
    ```bash
@@ -47,7 +47,7 @@ NewsLetter/
 
 ---
 
-## 🌐 Live GitHub Pages Deployment
+## Live GitHub Pages Deployment
 
 The application is configured to be deployed on GitHub Pages:
 - **Repository**: [https://github.com/Alisha-ahm/SafeX-NewsLetter-Signup](https://github.com/Alisha-ahm/SafeX-NewsLetter-Signup)
@@ -60,7 +60,7 @@ The application is configured to be deployed on GitHub Pages:
 
 ---
 
-## 🛠️ Built With
+## Technical Stack
 
 - **HTML5**: Semantic tags & accessible form structure.
 - **CSS3**: Modern Flexbox/Grid, CSS Variables, Glassmorphism, animations.
@@ -68,6 +68,7 @@ The application is configured to be deployed on GitHub Pages:
 
 ---
 
-## 📄 License
+## License
 
 MIT License © 2026 Alisha & SafeX Team.
+
